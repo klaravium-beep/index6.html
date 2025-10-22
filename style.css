@@ -1,0 +1,360 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+/* HEADER STYLES */
+.centered-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 50px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0);
+}
+
+/* LEFT AND RIGHT MENUS */
+.menu-left,
+.menu-right {
+  display: flex;
+  gap: 50px;
+}
+
+.menu-left {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+/* Dropdown container */
+.menu-left .dropdown {
+  position: relative;
+}
+
+/* Dropdown button */
+.menu-left .dropbtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  padding: 10px;
+}
+
+/* Dropdown content (hidden by default) */
+.menu-left .dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0);
+  min-width: 120px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0);
+  border-radius: 4px;
+  z-index: 2000;
+}
+
+/* Dropdown links */
+.menu-left .dropdown-content a {
+  display: block;
+  padding: 8px 16px;
+  color: #000;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: center;
+}
+
+.menu-left .dropdown-content a:hover {
+  background: #f2f2f2;
+}
+
+/* Show dropdown on hover */
+.menu-left .dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.menu-right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.menu-left a,
+.menu-right a {
+  text-decoration: none;
+  font-family: sans-serif;
+  font-size: 16px;
+  color: #222;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.menu-left a:hover,
+.menu-right a:hover {
+  opacity: 0.6;
+}
+
+/* LOGO CENTERED */
+.logo-wrapper {
+  flex: 0;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo-wrapper img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* RIGHT ICONS */
+.image-link {
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  height: 150px;
+  width: auto;
+  display: block;
+}
+
+/* --- Layout --- */
+.page-container {
+  display: flex;
+  flex-direction: row;
+  min-height: 10vh;
+}
+
+.left-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.5rem 1rem 1rem 2rem;
+  margin-top: -100px;
+  position: relative;
+}
+
+.right-column {
+  flex: 1;
+  display: flex;
+  align-items: center; /* Center vertically with the man’s photo */
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* --- Product info --- */
+.product-info {
+  max-width: 320px;
+  text-align: center;
+  font-family: HelveticaNeue-Light, Helvetica Neue Light;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Adjustable spacing for product details */
+.product-info h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.product-info p {
+  margin: 0.4rem 0; /* adjust spacing between price, material, color */
+  font-size: 0.8rem;
+}
+
+.product-info strong {
+  font-weight: 400;
+}
+
+/* --- Buttons - stacked vertically, keep exact padding/oval shape/font-size --- */
+/* Primary button (Add to cart) and Secondary (Enter the Universe) are kept font/size/padding as before.
+   We force them to block-level to stack vertically and remove borders. */
+
+.product-info .btn-primary,
+.product-info .btn-secondary {
+  display: block;           /* stack vertically */
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem 1.5rem;     /* exact same padding as before */
+  border-radius: 9999px;    /* exact oval */
+  text-transform: uppercase;
+  font-size: 0.7rem;        /* keep exact font size */
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border: none;             /* no border as requested */
+  background: transparent;
+  color: #000;
+  transition: all 0.3s ease;
+  font-family: inherit;     /* keep font consistent */
+}
+
+/* spacing: primary button gets the original large top margin,
+   secondary sits directly below with a small gap */
+.product-info .btn-primary {
+  margin-top: 4rem; /* same spacing as before */
+}
+
+.product-info .btn-secondary {
+  margin-top: 0.8rem;
+}
+
+/* Hover states */
+.product-info .btn-primary:hover {
+  background: #dedede; /* as requested */
+  color: #000;
+  transform: scale(1.03);
+}
+
+.product-info .btn-secondary {
+  background-color: #ffc4c4; /* base color for secondary as requested */
+  color: #000000;            /* base text color for secondary */
+}
+
+.product-info .btn-secondary:hover {
+  background-color: #ed8181; /* hover background */
+  color: #000000;            /* hover text color */
+  transform: scale(1.03);
+}
+
+/* --- Image --- */
+.image-crop-container {
+  width: 100%;
+  max-width: 700px;
+  height: 700px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.cropped-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Sunglasses overlays */
+.overlay {
+  position: absolute;
+  display: none; /* hidden by default */
+}
+
+/* Individual overlays for each pair (adjust top, left, width, height per pair) */
+#overlay1 { top: -11%; left: -7%; width: 95%; height: auto; transform: rotate(-6deg); }
+#overlay2 { top: -9%; left: -9%; width: 95%; height: auto; transform: rotate(-7deg); }
+#overlay3 { top: -10%; left: -8%; width: 95%; height: auto; transform: rotate(-6deg); }
+#overlay4 { top: -9%; left: -9%; width: 95%; height: auto; transform: rotate(-7deg); }
+#overlay5 { top: -10%; left: -7%; width: 95%; height: auto; transform: rotate(-4deg); }
+#overlay6 { top: -9%; left: -5.5%; width: 95%; height: auto; transform: rotate(-5deg); }
+#overlay7 { top: -25%; left: -22%; width: 120%; height: auto; transform: rotate(0deg); }
+#overlay8 { top: -11%; left: -8%; width: 95%; height: auto; transform: rotate(-8deg); }
+#overlay9 { top: -9%; left: -5%; width: 95%; height: auto; transform: rotate(0deg); }
+#overlay10 { top: -10%; left: -6%; width: 95%; height: auto; transform: rotate(-10deg); }
+#overlay11 { top: -4%; left: -3.5%; width: 95%; height: auto; transform: rotate(-8deg); }
+#overlay12 { top: -9%; left: -5%; width: 95%; height: auto; transform: rotate(-9deg); }
+
+/* --- Slideshow --- */
+.slideshow-container {
+  width: 100%;
+  max-width: 700px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-bottom: 0.1rem;
+}
+
+.slides {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.slides img {
+  flex: 0 0 calc(25% - 0.8rem);
+  scroll-snap-align: start;
+  width: 100%;
+  height: 80px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0);
+  transition: transform 0.3s ease;
+  object-fit: cover;
+}
+
+.slides img:hover {
+  transform: scale(1);
+  border-color: #c4c4c4;
+  cursor: pointer;
+}
+
+/* --- Footer --- */
+footer {
+  width: 100%;
+  font-size: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  margin-top: 0.8rem;
+}
+
+.footer-left {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.footer-left::-webkit-scrollbar {
+  display: none;
+}
+
+.footer-left a {
+  color: #000;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.footer-left a:hover {
+  color: #555;
+}
+
+.footer-right {
+  flex-shrink: 0;
+}
+
+.footer-right a {
+  color: #000;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+.footer-right a:hover {
+  color: #555;
+}
